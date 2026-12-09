@@ -445,7 +445,7 @@ function menuEntries(
     behavior: {
       kind: "action",
       onPress() {
-        client.openSurface("accounts");
+        client.openScreen({ screenId: "accounts" });
       },
     },
   });

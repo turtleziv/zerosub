@@ -251,18 +251,18 @@ function setUp(state: StateView | null, composer: { context: string; provider?: 
   const setMetadata = vi.fn(async (_patch: Record<string, string | null>) => undefined);
   const moved = { reopened: ["agent-1"], deferred: [], failed: [], pending: [], continuedIn: null };
   const rpc = vi.fn(async (_contract: unknown, _input: unknown): Promise<unknown> => moved);
-  const openSurface = vi.fn();
+  const openScreen = vi.fn();
   app.useComposer = () => ({ context: composer.context, agent: { provider: composer.provider ?? "claude", metadata: composer.metadata ?? {} }, setMetadata });
   app.Select = "Select";
   const client = {
-    openSurface,
+    openScreen,
     addComposerItem(item: Item) {
       items.push(item);
       return () => removed.push(item.id);
     },
   } as unknown as PluginClientContext;
   const control = contributeComposerItem(client, { state, rpc } as unknown as ZeroSubStore);
-  return { items, removed, setMetadata, rpc, openSurface, control, render: () => unwrap(items[0]!.Component(host())) };
+  return { items, removed, setMetadata, rpc, openScreen, control, render: () => unwrap(items[0]!.Component(host())) };
 }
 
 /** What Paseo hands a composer item: a phone's composer is compact. */
@@ -491,9 +491,9 @@ describe("the account control of a running agent", () => {
   });
 
   it("opens the Accounts screen from its last choice", async () => {
-    const { render, rpc, openSurface } = setUp(running([main, work]), { context: "agent", metadata: named });
+    const { render, rpc, openScreen } = setUp(running([main, work]), { context: "agent", metadata: named });
     await (render()!.props.onValueChange as (event: { value: string }) => Promise<void> | void)({ value: MANAGE });
-    expect(openSurface).toHaveBeenCalledWith("accounts");
+    expect(openScreen).toHaveBeenCalledWith({ screenId: "accounts" });
     expect(rpc).not.toHaveBeenCalled();
   });
 
@@ -599,7 +599,7 @@ describe("a running agent's control, as the account button shows it", () => {
 
   it("shows as a list that can say the usage on the control, and moves the agent from it", async () => {
     app.Combobox = "Combobox";
-    const { render, rpc, openSurface } = setUp(running([main, work]), { context: "agent", metadata: named });
+    const { render, rpc, openScreen } = setUp(running([main, work]), { context: "agent", metadata: named });
     const element = render()!;
     expect(element.type).toBe("Combobox");
     expect(element.props).toMatchObject({ title: "Claude account", icon: "CircleUserRound", value: { id: "main", label: "5h 42" } });
@@ -610,7 +610,7 @@ describe("a running agent's control, as the account button shows it", () => {
     await select({ item: { id: "work" } });
     expect(rpc).toHaveBeenLastCalledWith(setAgentAccount, { agentId: "agent-1", accountId: "work" });
     await select({ item: { id: MANAGE } });
-    expect(openSurface).toHaveBeenCalledWith("accounts");
+    expect(openScreen).toHaveBeenCalledWith({ screenId: "accounts" });
   });
 
   it("stays a plain Select with the preference off, or in an app without the list", () => {

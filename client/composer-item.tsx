@@ -218,7 +218,7 @@ export function contributeComposerItem(client: PluginClientContext, store: ZeroS
   if (typeof host.addComposerItem !== "function" || typeof useComposer !== "function" || !Select) return none;
 
   const move = (state: StateView, agentId: string, choices: AccountChoices, value: string): void | Promise<void> => {
-    if (value === MANAGE) return client.openSurface("accounts");
+    if (value === MANAGE) return client.openScreen({ screenId: "accounts" });
     if (value === choices.value) return;
     const accountId = value === FOLLOW ? null : value;
     const family = state.agents.find((entry) => entry.agentId === agentId)?.family;

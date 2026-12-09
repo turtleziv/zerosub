@@ -114,7 +114,7 @@ async function harness(initial: StateView, provider = "claude", inComposer = fal
   let observer: { snapshot(page: unknown): void; update(message: unknown): void } | null = null;
   const client = {
     addComposerPill: vi.fn((_: { button: PluginButton }) => registration),
-    openSurface: vi.fn(),
+    openScreen: vi.fn(),
     paseo: {
       agents: {
         list: vi.fn(async () => ({ subscription: { subscribe: (next: typeof observer) => void (observer = next) } })),
@@ -667,7 +667,7 @@ describe("the account button's menu, opened from the Account control", () => {
     setControlShown(AGENT, {}, true);
     const rpc = vi.fn(async () => ({ reopened: [AGENT], deferred: [], failed: [], pending: [], continuedIn: null }));
     const store = { current: { state, error: null, updatedAt: 0 }, refresh: vi.fn(async () => undefined), rpc } as unknown as ZeroSubStore;
-    const menu = agentMenu({ openSurface: vi.fn() } as unknown as PluginClientContext, store, { id: AGENT, provider: "claude" }) as unknown as {
+    const menu = agentMenu({ openScreen: vi.fn() } as unknown as PluginClientContext, store, { id: AGENT, provider: "claude" }) as unknown as {
       entriesOf(state: StateView): readonly MenuEntry[];
     };
     const items = menu.entriesOf(state);
