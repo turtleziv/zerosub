@@ -1,6 +1,5 @@
 import { useHosts, useSettings, type PluginSurfaceProps } from "@getpaseo/plugin/client";
-import { Icon, Modal, TextInput, useToast } from "@getpaseo/plugin/client/react-native";
-import { SettingsCard, SettingsSwitch } from "@getpaseo/plugin/client/ui";
+import { Icon, Modal, SettingsCard, SettingsSwitch, TextInput, useToast } from "@getpaseo/plugin/client/ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { codexFastExpiresAt } from "../shared/codex-fast-date";
