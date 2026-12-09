@@ -25,7 +25,7 @@ Use several Claude, ChatGPT (Codex), Grok and Cursor subscriptions side by side 
 
 Requirements:
 
-- Paseo 0.9.1 or later, with plugins enabled (**Settings → Plugins → Enable plugins**).
+- Paseo 0.15.0 or later, with plugins enabled (**Settings → Plugins → Enable plugins**).
 - The `claude` and/or `codex` CLI installed where the daemon runs, the same ones Paseo already uses. For Grok accounts, the `grok` CLI and a Grok provider in Paseo (see [Grok accounts](#grok-accounts)); for Cursor accounts, Linux, `cursor-agent` and a Cursor provider (see [Cursor accounts](#cursor-accounts)).
 
 In the app, open **Settings → Plugins**, paste `npm:@kapybara/zerosub` as the plugin source, and install. Or, on the daemon host:
